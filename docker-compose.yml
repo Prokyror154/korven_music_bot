@@ -1,0 +1,10 @@
+services:
+  kroven-music:
+    build: .
+    container_name: kroven-music
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./music:/app/music
+    # Голос Lolka использует UDP. Разреши исходящий UDP в firewall/VPS.
